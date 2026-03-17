@@ -1,0 +1,20 @@
+# Secrets & credentials
+**/.env
+**/*.env
+**/google-services.json
+**/firebase-service-account.json
+**/*service-account*.json
+**/*credentials*.json
+**/*secret*.json
+
+# Build outputs
+**/build/
+**/.gradle/
+**/__pycache__/
+**/*.pyc
+**/.venv/
+**/venv/
+**/node_modules/
+**/.idea/
+**/*.iml
+**/.DS_Store

@@ -1,0 +1,54 @@
+
+spring:
+  application:
+    name: "user-server"
+  data:
+    redis:
+      host: ${SPRING_REDIS_URL}   # ← 실제 Redis 서비스 DNS로 교체
+      port: ${SPRING_REDIS_PORT}
+      database: 0
+      password: ${SPRING_REDIS_PASSWORD:}       # 비번 있으면 env/secret로 주입
+      timeout: 3s
+      lettuce:
+        shutdown-timeout: 100ms
+
+  datasource:
+    url: ${SPRING_DATASOURCE_URL}
+    username: ${SPRING_DATASOURCE_USERNAME}
+    password: ${SPRING_DATASOURCE_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: none   # create, update, validate, none 중 선택
+    properties:
+      hibernate:
+        format_sql: true
+        show_sql: true
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${GOOGLE_CLIENT_ID}
+            client-secret: ${GOOGLE_CLIENT_SECRET}
+            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
+            scope: [ email, profile, openid ]
+
+app:
+  invite-code:
+    ttl-minutes: 1440
+    code-length: 8
+    revoke-previous: true
+  app-token: ${APP_TOKEN}
+
+jwt:
+  access:
+    secret: ${ACCESS_SECRET}
+    expire: ${ACCESS_EXPIRE}
+  refresh:
+    secret: ${REFRESH_SECRET}
+    expire: ${REFRESH_EXPIRE}
+
